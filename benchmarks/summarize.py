@@ -1,4 +1,4 @@
-"""Recompute medians from exported OnboxCheck measurements with Python 3."""
+"""Recompute medians from exported Onbox measurements with Python 3."""
 import csv
 from pathlib import Path
 from statistics import median
@@ -6,7 +6,7 @@ from statistics import median
 with Path(__file__).with_name("trials.csv").open(newline="") as stream:
     trials = list(csv.DictReader(stream))
 
-for scenario in ("short", "limit"):
+for scenario in ("short", "code", "limit"):
     for startup in ("cold", "warm"):
         rates = {}
         for path in ("direct", "swift"):
